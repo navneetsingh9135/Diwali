@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Diwali!</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Lobster&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #0c002b; 
+            overflow: hidden;
+            animation: background-pulse 5s ease-in-out infinite alternate;
+        }
+
+        @keyframes background-pulse {
+            from { background-color: #0c002b; }
+            to { background-color: #1a003f; }
+        }
+
+        /* --- START BUTTON --- */
+        #startButton {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 2rem;
+            padding: 15px 30px;
+            font-family: 'Lobster', cursive;
+            color: #fff;
+            background-color: #f9a602;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            z-index: 20;
+            box-shadow: 0 0 10px #f9a602, 0 0 20px #f9a602;
+            opacity: 1;
+            transition: opacity 0.5s ease-out;
+        }
+
+        #startButton:hover {
+            background-color: #ff7b00;
+            box-shadow: 0 0 20px #ff7b00, 0 0 40px #ff7b00;
+            transform: translate(-50%, -50%) scale(1.05);
+        }
+        
+        #startButton.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* --- NEW: GREETING CONTAINER --- */
+        .greeting-container {
+            display: flex;
+            flex-direction: column; /* Stacks h1 and p */
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+
+        /* --- GREETING --- */
+        .diwali-greeting {
+            font-family: 'Lobster', cursive;
+            font-size: 7vw;
+            color: #fff;
+            text-align: center;
+            animation: glow 2s ease-in-out infinite alternate;
+            opacity: 0;
+            transition: opacity 1.5s ease-in 0.5s; 
+            margin-bottom: 0; /* Tighter spacing */
+        }
+        
+        /* --- NEW: QUOTE STYLE --- */
+        .diwali-quote {
+            font-family: 'Arial', sans-serif;
+            font-size: clamp(1rem, 1.5vw, 1.5rem); /* Responsive font */
+            color: #f0f0f0;
+            text-align: center;
+            font-style: italic;
+            text-shadow: 0 0 5px #fff;
+            max-width: 80%;
+            margin-top: 10px;
+            
+            /* Same fade-in logic, but with a longer delay */
+            opacity: 0;
+            transition: opacity 1.5s ease-in 0.8s; /* Fades in just after title */
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px #f9a602, 0 0 40px #f9a602, 0 0 50px #f9a602, 0 0 60px #f9a602, 0 0 70px #f9a602; }
+            to { text-shadow: 0 0 20px #fff, 0 0 30px #ff7b00, 0 0 40px #ff7b00, 0 0 50px #ff7b00, 0 0 60px #ff7b00, 0 0 70px #ff7b00, 0 0 80px #ff7b00; }
+        }
+
+        /* --- LIGHT STRING CONTAINERS --- */
+        .light-string-container {
+            position: absolute;
+            pointer-events: none;
+            z-index: 5;
+            opacity: 0;
+            transition: opacity 1.5s ease-in 0.5s;
+        }
+        #lightStringTop { top: 0; left: 0; width: 100%; height: 50px; }
+        #lightStringBottom { bottom: 0; left: 0; width: 100%; height: 50px; }
+        #lightStringLeft { top: 0; left: 0; width: 50px; height: 100%; }
+        #lightStringRight { top: 0; right: 0; width: 50px; height: 100%; }
+        
+        .visible {
+            opacity: 1;
+        }
+
+        /* --- LIGHT BULB STYLING --- */
+        .light-bulb {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            animation: flicker 1s infinite alternate;
+        }
+        .light-bulb.red { background-color: #ff4040; box-shadow: 0 0 10px #ff4040; }
+        .light-bulb.yellow { background-color: #ffb840; box-shadow: 0 0 10px #ffb840; }
+        .light-bulb.green { background-color: #40ff40; box-shadow: 0 0 10px #40ff40; }
+        .light-bulb.blue { background-color: #40ffff; box-shadow: 0 0 10px #40ffff; }
+        .light-bulb.purple { background-color: #ff40ff; box-shadow: 0 0 10px #ff40ff; }
+        .light-bulb.white { background-color: #ffffff; box-shadow: 0 0 10px #ffffff; }
+
+        @keyframes flicker {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        /* --- OTHER EFFECTS --- */
+        .ambient-sparkle {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+            animation: ambient-sparkle-animation 1.5s linear infinite;
+        }
+        @keyframes ambient-sparkle-animation {
+            0% { transform: scale(0); opacity: 1; }
+            100% { transform: scale(1.5); opacity: 0; }
+        }
+
+        .firework-particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            opacity: 1;
+            animation: firework-burst 1.2s ease-out forwards;
+        }
+        @keyframes firework-burst {
+            0% { transform: translate(0, 0) scale(1); opacity: 1; }
+            100% { transform: translate(var(--x-end), var(--y-end)) scale(0); opacity: 0; }
+        }
+        
+    </style>
+</head>
+<body>
+
+    <div class="greeting-container">
+        <h1 class="diwali-greeting">Happy Diwali! 🪔</h1>
+        <p class="diwali-quote">"May the divine light of Diwali spread peace, prosperity, and happiness into your life."</p>
+    </div>
+    
+    <div id="lightStringTop" class="light-string-container"></div>
+    <div id="lightStringBottom" class="light-string-container"></div>
+    <div id="lightStringLeft" class="light-string-container"></div>
+    <div id="lightStringRight" class="light-string-container"></div>
+    
+    <button id="startButton">Start Celebration</button>
+
+    <script>
+        const body = document.querySelector('body');
+        const startButton = document.getElementById('startButton');
+        const greetingText = document.querySelector('.diwali-greeting');
+        const quoteText = document.querySelector('.diwali-quote'); // <-- NEW: Get the quote element
+        
+        const lightStringTop = document.getElementById('lightStringTop');
+        const lightStringBottom = document.getElementById('lightStringBottom');
+        const lightStringLeft = document.getElementById('lightStringLeft');
+        const lightStringRight = document.getElementById('lightStringRight');
+
+        const fireworkColors = ['#ff4040', '#ffb840', '#40ff40', '#40ffff', '#4040ff', '#ff40ff', '#ffffff'];
+        const bulbColors = ['red', 'yellow', 'green', 'blue', 'purple', 'white'];
+
+        function getRandomColor(colorArray) {
+            return colorArray[Math.floor(Math.random() * colorArray.length)];
+        }
+
+        function createFirework(x, y) {
+            const particleCount = 30;
+            const burstColor = getRandomColor(fireworkColors);
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('firework-particle');
+                particle.style.background = burstColor;
+                particle.style.top = `${y}px`;
+                particle.style.left = `${x}px`;
+                const angle = Math.random() * Math.PI * 2;
+                const distance = Math.random() * 150 + 50;
+                const gravity = 50;
+                const xEnd = Math.cos(angle) * distance;
+                const yEnd = Math.sin(angle) * distance + gravity;
+                particle.style.setProperty('--x-end', `${xEnd}px`);
+                particle.style.setProperty('--y-end', `${yEnd}px`);
+                body.appendChild(particle);
+                setTimeout(() => { particle.remove(); }, 1200);
+            }
+        }
+        
+        function createHorizontalLights(container, isBottom) {
+            const numberOfBulbs = Math.floor(window.innerWidth / 50); 
+            const bulbSpacing = window.innerWidth / (numberOfBulbs - 1);
+            const offsetY = 20; 
+
+            for (let i = 0; i < numberOfBulbs; i++) {
+                const bulb = document.createElement('div');
+                bulb.classList.add('light-bulb', getRandomColor(bulbColors));
+                bulb.style.left = `${i * bulbSpacing}px`;
+                bulb.style.top = `${offsetY}px`;
+                container.appendChild(bulb);
+            }
+        }
+        
+        function createVerticalLights(container, isRight) {
+            const numberOfBulbs = Math.floor(window.innerHeight / 50); 
+            const bulbSpacing = window.innerHeight / (numberOfBulbs - 1);
+            const offsetX = 20;
+
+            for (let i = 0; i < numberOfBulbs; i++) {
+                const bulb = document.createElement('div');
+                bulb.classList.add('light-bulb', getRandomColor(bulbColors));
+                bulb.style.top = `${i * bulbSpacing}px`;
+                bulb.style.left = `${offsetX}px`;
+                container.appendChild(bulb);
+            }
+        }
+
+        function startCelebration() {
+            body.style.cursor = 'pointer'; 
+
+            // 1. Start ambient sparkles
+            setInterval(() => {
+                const sparkle = document.createElement('div');
+                sparkle.classList.add('ambient-sparkle');
+                const size = Math.random() * 4 + 1;
+                sparkle.style.width = `${size}px`;
+                sparkle.style.height = `${size}px`;
+                sparkle.style.top = `${Math.random() * 100}%`;
+                sparkle.style.left = `${Math.random() * 100}%`;
+                body.appendChild(sparkle);
+                setTimeout(() => { sparkle.remove(); }, 1500);
+            }, 100);
+
+            // 2. Start automatic fireworks
+            setInterval(() => {
+                const x = Math.random() * window.innerWidth;
+                const y = Math.random() * window.innerHeight * 0.8;
+                createFirework(x, y);
+            }, 2000);
+
+            // 3. Enable click-to-launch fireworks
+            document.addEventListener('click', (e) => {
+                if (e.target.id !== 'startButton') {
+                    createFirework(e.clientX, e.clientY);
+                }
+            });
+
+            // 4. Create all 4 light strings
+            createHorizontalLights(lightStringTop, false);
+            createHorizontalLights(lightStringBottom, true);
+            createVerticalLights(lightStringLeft, false);
+            createVerticalLights(lightStringRight, true);
+        }
+
+        // --- Button Event Listener ---
+        startButton.addEventListener('click', function() {
+            
+            // 1. Hide the button
+            this.classList.add('hidden');
+            
+            // 2. Show the celebration elements
+            greetingText.classList.add('visible');
+            quoteText.classList.add('visible'); // <-- NEW: Make quote visible
+            lightStringTop.classList.add('visible');
+            lightStringBottom.classList.add('visible');
+            lightStringLeft.classList.add('visible');
+            lightStringRight.classList.add('visible');
+            
+            // 3. Start all the JavaScript effects
+            startCelebration();
+        });
+
+    </script>
+
+</body>
+</html>
